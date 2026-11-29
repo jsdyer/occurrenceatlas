@@ -1,21 +1,14 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import assert from "node:assert/strict";
+import test from "node:test";
+import { csvCell, selectRecords } from "../web/model.mjs";
+
+test("matches all words plus exact facets", () => {
+  const row = { id: "M25P0156", mode: "Marine", date: "2025-08-03", province: "BRITISH COLUMBIA",
+    place: "Burrard Inlet", type: "Grounding" };
+  assert.deepEqual(selectRecords([row], { text: "grounding Burrard", mode: "Marine", year: "2025" }), [row]);
+  assert.deepEqual(selectRecords([row], { text: "grounding Burrard", mode: "Rail" }), []);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("exports punctuation and protects spreadsheet formulas", () => {
+  assert.equal(csvCell('a,"b"'), '"a,""b"""');
+  assert.equal(csvCell("=2+2"), '"\'=2+2"');
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

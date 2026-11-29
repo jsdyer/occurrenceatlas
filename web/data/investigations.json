@@ -1,0 +1,7 @@
+[
+  {"id":"M25P0156","mode":"Marine","date":"2025-08-03","province":"BRITISH COLUMBIA","place":"Burrard Inlet","type":"Grounding","category":"Published TSB summary","url":"https://www.tsb.gc.ca/eng/enquetes-investigations/marine/2025/m25p0156/m25p0156.html"},
+  {"id":"M24A0412","mode":"Marine","date":"2024-12-06","province":"NOVA SCOTIA","place":"Off Cape Sable","type":"Vessel fire","category":"TSB investigation","url":"https://www.tsb.gc.ca/eng/enquetes-investigations/marine/2024/m24a0412/m24a0412.html"},
+  {"id":"P24H0018","mode":"Pipeline","date":"2024-04-16","province":"ALBERTA","place":"Near Edson","type":"Pipeline rupture and fire","category":"TSB investigation","url":"https://www.tsb.gc.ca/eng/enquetes-investigations/pipeline/2024/p24h0018/p24h0018.html"},
+  {"id":"P22H0023","mode":"Pipeline","date":"2022-04-07","province":"ALBERTA","place":"Near Fox Creek","type":"Pipeline rupture and fire","category":"TSB investigation","url":"https://tsb.gc.ca/eng/enquetes-investigations/pipeline/2022/p22h0023/p22h0023.html"},
+  {"id":"A24W0008","mode":"Aviation","date":"2024-01-23","province":"NORTHWEST TERRITORIES","place":"Fort Smith","type":"Collision with terrain after takeoff","category":"TSB investigation","url":"https://www.tsb.gc.ca/eng/enquetes-investigations/aviation/2024/a24w0008/a24w0008.html"}
+]
