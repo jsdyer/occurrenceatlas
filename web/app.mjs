@@ -91,8 +91,13 @@ try {
     for (const value of values) get(id).add(new Option(value, value));
   }
   get("coverage").textContent = `Rail: ${rail.records.length.toLocaleString("en-CA")} records from ${rail.firstYear} onward in the Transport Canada layer, retrieved ${rail.captured.slice(0, 10)} UTC. Other modes: ${investigations.length} selected TSB records.`;
+  const preset = new URL(location.href).searchParams;
+  for (const name of ["mode", "province", "year"]) {
+    const value = preset.get(name);
+    if ([...get(name).options].some(option => option.value === value)) get(name).value = value;
+  }
   filter();
-  const id = new URL(location.href).searchParams.get("id");
+  const id = preset.get("id");
   const record = all.find(row => row.id === id);
   if (record) showRecord(record, false);
 } catch (error) {
