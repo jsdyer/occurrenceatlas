@@ -3,8 +3,8 @@
   "parent": "Occurrence Atlas",
   "route": "pipeline-incidents",
   "title": "Canadian pipeline incidents by company and province",
-  "description": "Search incidents reported to the Canada Energy Regulator by incident number, company, province, location, event type or contributing factor.",
-  "note": "This table covers incidents reported under the federal regulator’s jurisdiction. Each incident keeps its CER identifier. The tool’s TSB investigations reflect a different reporting process. The published event and cause fields can contain several classifications.",
+  "description": "Compare federally regulated pipeline incidents by company, reporting year and province. See the substance, reported approximate release volume in cubic metres and contributing factors for each incident.",
+  "note": "This table covers incidents reported under the federal regulator’s jurisdiction. Each incident keeps its CER identifier. The tool’s TSB investigations reflect a different reporting process. The published event and cause fields can contain several classifications. CER’s approximate volume field distinguishes missing and inapplicable values. Numeric amounts are in cubic metres. Substance totals should be compared separately. Company names follow CER’s spelling for each report.",
   "columns": [
     "CER incident",
     "Province or territory",
@@ -15,7 +15,8 @@
     "Status",
     "Substance",
     "What happened",
-    "Why it happened"
+    "Why it happened",
+    "Approximate release volume (m³)"
   ],
   "facet": 1,
   "example": "Trans Mountain",

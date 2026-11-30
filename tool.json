@@ -7,7 +7,9 @@
     "TSB",
     "accidents",
     "rail",
-    "marine"
+    "marine",
+    "pipelines",
+    "CER"
   ],
   "icon": "map",
   "url": "/occurrenceatlas/",
@@ -16,6 +18,6 @@
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "Transport Canada\u2019s RODS layer and selected TSB source pages supply the published records."
+    "detail": "Transport Canada’s RODS layer, selected TSB records and the CER pipeline incident dataset supply separately dated collections."
   }
 }

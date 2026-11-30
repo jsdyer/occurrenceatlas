@@ -8,6 +8,13 @@ async function start(){
   const labels=[...new Set(data.rows.map(r=>String(r[data.facet]??'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
   for(const label of labels)facet.add(new Option(label,label));
   const chosen=params.get('facet')??data.default;facet.value=labels.includes(chosen)?chosen:'';
+  const company = $('company'), year = $('year');
+  for (const [control, field] of [[company,4], [year,2]]) {
+    const values = [...new Set(data.rows.map(row => row[field]).filter(Boolean))].sort();
+    if (control === year) values.reverse();
+    for (const value of values) control.add(new Option(value, value));
+    control.value = values.includes(params.get(control.id)) ? params.get(control.id) : '';
+  }
   query.value=params.get('q')||'';
   let found=[],page=0;
   function draw(){
@@ -27,13 +34,13 @@ async function start(){
   }
   function search(update){
     const words=fold(query.value).trim().split(/\s+/).filter(Boolean);
-    found=data.rows.filter(r=>(!facet.value||String(r[data.facet])===facet.value)&&words.every(w=>fold(r.filter((_,i)=>i!==data.link).join(' ')).includes(w)));
+    found=data.rows.filter(r=>(!facet.value||String(r[data.facet])===facet.value)&&(!company.value||r[4]===company.value)&&(!year.value||r[2]===year.value)&&words.every(w=>fold(r.filter((_,i)=>i!==data.link).join(' ')).includes(w)));
     page=0;
-    if(update){const u=new URL(location.href);for(const [k,v] of [['q',query.value.trim()],['facet',facet.value]]){if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);}history.replaceState(null,'',u);}
+    if(update){const u=new URL(location.href);for(const [k,v] of [['q',query.value.trim()],['facet',facet.value],['company',company.value],['year',year.value]]){if(v)u.searchParams.set(k,v);else u.searchParams.delete(k);}history.replaceState(null,'',u);}
     draw();
   }
-  $('filters').onsubmit=e=>{e.preventDefault();search(true);};facet.onchange=()=>search(true);
-  $('clear').onclick=()=>{query.value='';facet.value='';search(true);};
+  $('filters').onsubmit=e=>{e.preventDefault();search(true);};for (const select of [facet, company, year]) select.onchange=()=>search(true);
+  $('clear').onclick=()=>{query.value='';facet.value='';company.value='';year.value='';search(true);};
   $('prev').onclick=()=>{page--;draw();};$('next').onclick=()=>{page++;draw();};
   search(false);
 }

@@ -78,5 +78,8 @@ def publish_profiles(stage, tool):
         mode_path, mode_label = MODE_LINKS[row["mode"]]
         body += '<p>' + link(mode_path, mode_label) + '</p>'
         records.append((code.lower(), f'{code} · {row["type"]}', title, intro, body))
+    from pipeline_summary import result
+    pipeline = json.loads((stage / "pipeline-incidents/records.json").read_text())
+    records.append(result(pipeline, tool))
     publish(stage, tool, "records", "Canadian rail summaries and selected transportation occurrences",
             "Browse rail counts by province and open the selected marine, air and pipeline records. Each result links to the original source and the configured explorer.", records)
