@@ -32,6 +32,13 @@ function showRecord(row, update) {
   const body = document.createElement("p");
   body.textContent = [row.mode, row.date, row.place, row.province, row.category].filter(Boolean).join(" · ");
   card.replaceChildren(title, body, link(row.url ? "Read the TSB source record" : "Open the TSB rail dataset", row.url ?? railSource));
+  if (row.traffic) {
+    const context = document.createElement("p");
+    const traffic = row.traffic;
+    context.textContent = `${traffic.airport} recorded ${traffic.passengers.toLocaleString("en-CA")} passenger boardings and arrivals in ${traffic.year}. `;
+    context.append(link("Source table", traffic.source), " · ", link("Compare airport traffic over time", traffic.history));
+    card.append(context);
+  }
   if (update) {
     const url = new URL(location.href);
     url.searchParams.set("id", row.id);

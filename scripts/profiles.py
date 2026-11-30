@@ -22,6 +22,7 @@ RECORD_NOTES = {
     "M24A0412": "The TSB investigated a fire aboard the fishing vessel Fundy Leader southwest of Cape Sable. The report covers the crew response and the safety issues examined by investigators.",
     "P24H0018": "The TSB investigation covers the rupture and subsequent fire on a NOVA Gas Transmission pipeline near Edson. The linked source includes the completed investigation.",
     "P22H0023": "The TSB found external corrosion led to the rupture and fire on the NOVA Gas Transmission line west of Fox Creek.",
+    "A15H0002": "Air Canada Flight 624 struck terrain on approach to runway 05 at Halifax Stanfield. The TSB investigation covers the approach, approach lighting and visibility.",
     "A24W0008": "The investigation examines the departure accident at Fort Smith and includes the aircraft performance analysis and the Board’s findings.",
 }
 MODE_LINKS = {
@@ -75,6 +76,11 @@ def publish_profiles(stage, tool):
         if code in RECORD_NOTES:
             body += '<p>' + escape(RECORD_NOTES[code]) + '</p>'
         body += '<p>' + link(row["url"], "Read the original TSB record") + ' · ' + link(explorer(tool, id=code), "Open this record in Occurrence Atlas") + '</p>'
+        if traffic := row.get("traffic"):
+            body += table("Passenger traffic in the occurrence year",
+                          ("Airport", "Calendar year", "Passengers boarded and disembarked"),
+                          [(traffic["airport"], traffic["year"], f'{traffic["passengers"]:,}')])
+            body += '<p>The airport’s annual movements count boardings and arrivals across all flights. ' + link(traffic["source"], "Statistics Canada table 23-10-0253-01") + ' · ' + link(traffic["history"], "Halifax passenger traffic history") + '</p>'
         mode_path, mode_label = MODE_LINKS[row["mode"]]
         body += '<p>' + link(mode_path, mode_label) + '</p>'
         records.append((code.lower(), f'{code} · {row["type"]}', title, intro, body))
