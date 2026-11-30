@@ -1,0 +1,39 @@
+{
+  "repo": "occurrenceatlas",
+  "parent": "Occurrence Atlas",
+  "route": "pipeline-incidents",
+  "title": "Canadian pipeline incidents by company and province",
+  "description": "Search incidents reported to the Canada Energy Regulator by incident number, company, province, location, event type or contributing factor.",
+  "note": "This table covers incidents reported under the federal regulator’s jurisdiction. Each incident keeps its CER identifier. The tool’s TSB investigations reflect a different reporting process. The published event and cause fields can contain several classifications.",
+  "columns": [
+    "CER incident",
+    "Province or territory",
+    "Reported year",
+    "Location",
+    "Company",
+    "Incident types",
+    "Status",
+    "Substance",
+    "What happened",
+    "Why it happened"
+  ],
+  "facet": 1,
+  "example": "Trans Mountain",
+  "sources": [
+    [
+      "CER incident data and dictionary",
+      "https://www.cer-rec.gc.ca/en/safety-environment/industry-performance/interactive-pipeline/incident-data.html"
+    ],
+    [
+      "Pollutant Ledger",
+      "https://coolcode.ca/pollutantledger/"
+    ],
+    [
+      "Airport passenger traffic",
+      "https://coolcode.ca/terminalpulse/"
+    ]
+  ],
+  "inputs": [
+    "https://www.cer-rec.gc.ca/open/incident/pipeline-incidents-comprehensive-data.csv"
+  ]
+}
